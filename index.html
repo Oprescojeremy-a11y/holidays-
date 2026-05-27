@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Road Trip USA 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+:root{
+  --navy:#1a3a5c;--sky:#4db8ff;--sand:#f5f0e8;--white:#fff;
+  --text:#1c1c1e;--muted:#6b6b6b;--border:#e8e3d8;
+  --green:#3b6d11;--green-bg:#eaf3de;
+  --amber:#854f0b;--amber-bg:#faeeda;
+  --red:#a32d2d;--red-bg:#fcebeb;
+  --blue:#185fa5;--blue-bg:#e6f1fb;
+  --purple:#5e35b1;--purple-bg:#ede7f6;
+  --r:12px;--rs:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--sand);color:var(--text);min-height:100vh}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal-box{background:#fff;border-radius:var(--r);padding:22px;width:100%;max-width:320px}
+.modal-box h3{font-size:15px;color:var(--navy);margin-bottom:6px}
+.modal-box p{font-size:12px;color:var(--muted);margin-bottom:12px}
+.modal-box input,.modal-box select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:var(--rs);font-size:15px;font-family:inherit;margin-bottom:8px;color:var(--text);background:#fff}
+.modal-box input:focus,.modal-box select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(26,58,92,.1)}
+.modal-btns{display:flex;gap:8px;margin-top:4px}
+.btn-confirm{flex:1;background:var(--navy);color:#fff;border:none;border-radius:var(--rs);padding:11px;font-size:13px;cursor:pointer;font-family:inherit;font-weight:500}
+.btn-cancel-m{flex:1;background:var(--sand);color:var(--muted);border:1px solid var(--border);border-radius:var(--rs);padding:11px;font-size:13px;cursor:pointer;font-family:inherit}
+
+/* HEADER */
+.header{background:var(--navy);padding:18px 16px 0;position:sticky;top:0;z-index:100}
+.header-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.header-icon{width:40px;height:40px;background:rgba(255,255,255,.12);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--sky);flex-shrink:0}
+.header h1{font-family:'Playfair Display',serif;font-size:19px;color:#fff;font-weight:600;line-height:1.2}
+.header p{font-size:11px;color:rgba(255,255,255,.5);margin-top:2px}
+.rate-bar{display:flex;align-items:center;gap:6px;padding:6px 0;font-size:11px;color:rgba(255,255,255,.55);border-top:1px solid rgba(255,255,255,.1)}
+.rate-val{color:var(--sky);font-weight:500}
+.rate-btn{margin-left:auto;background:rgba(255,255,255,.18);border:none;color:#fff;border-radius:6px;padding:4px 12px;font-size:11px;cursor:pointer;font-family:inherit;font-weight:500;transition:background .15s;-webkit-tap-highlight-color:transparent}
+.rate-btn:active{background:rgba(255,255,255,.3)}
+.stat-row{display:flex;border-top:1px solid rgba(255,255,255,.1)}
+.stat-pill{flex:1;padding:8px 0;text-align:center;border-right:1px solid rgba(255,255,255,.1)}
+.stat-pill:last-child{border-right:none}
+.stat-pill .val{font-size:12px;font-weight:500;color:var(--sky)}
+.stat-pill .lbl{font-size:9px;color:rgba(255,255,255,.4);margin-top:1px;text-transform:uppercase;letter-spacing:.4px}
+
+/* TABS */
+.tabs{display:flex;background:#122a45;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1;min-width:58px;padding:10px 4px 8px;text-align:center;cursor:pointer;font-size:10px;color:rgba(255,255,255,.45);border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.tab i{display:block;font-size:16px;margin-bottom:2px}
+.tab.active{color:var(--sky);border-bottom-color:var(--sky)}
+
+/* CONTENT */
+.content{display:none;padding:14px;max-width:720px;margin:0 auto}
+.content.active{display:block}
+.section-lbl{font-size:10px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin:18px 0 8px}
+.section-lbl:first-child{margin-top:2px}
+
+/* CARD */
+.card{background:var(--white);border-radius:var(--r);border:1px solid var(--border);padding:13px 14px;margin-bottom:10px;transition:opacity .3s}
+.card.done-card{opacity:.45}
+.card.done-card .stop-title{text-decoration:line-through;color:var(--muted)}
+
+/* STOP */
+.stop-header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.stop-num{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0}
+.stop-title{font-size:15px;font-weight:500}
+.stop-dates{font-size:11px;color:var(--muted);margin-top:1px}
+.hotel-name{font-size:13px;font-weight:500;margin-bottom:3px}
+.hotel-addr{font-size:11px;color:var(--muted);line-height:1.5;margin-bottom:7px}
+
+/* CHECKBOX */
+.check-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.check-lbl{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:11px;color:var(--muted)}
+.check-lbl input[type=checkbox]{width:18px;height:18px;accent-color:var(--navy);cursor:pointer;flex-shrink:0}
+
+/* TAGS */
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.tag{font-size:10px;padding:3px 9px;border-radius:20px;font-weight:500}
+.tag-paid{background:var(--green-bg);color:var(--green)}
+.tag-unpaid{background:var(--amber-bg);color:var(--amber)}
+.tag-cancel{background:var(--blue-bg);color:var(--blue)}
+.tag-nocancel{background:var(--red-bg);color:var(--red)}
+.tag-neutral{background:#f1efe8;color:#5f5e5a}
+
+/* PRIX */
+.price-row{display:flex;align-items:baseline;gap:7px;margin-bottom:8px;flex-wrap:wrap}
+.price{font-size:20px;font-weight:500;color:var(--navy)}
+.price-conv{font-size:12px;color:var(--muted);background:var(--sand);padding:2px 8px;border-radius:20px}
+.price-sub{font-size:11px;color:var(--muted)}
+
+/* BOOKING */
+.booking-btn{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--blue);text-decoration:none;border:1px solid #b5d4f4;padding:6px 12px;border-radius:var(--rs);font-weight:500}
+
+/* POI */
+.poi-list{margin-top:10px;border-top:1px solid var(--border);padding-top:10px}
+.poi-title{font-size:11px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;display:flex;align-items:center;gap:5px}
+.poi-item{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-bottom:1px solid var(--border)}
+.poi-item:last-child{border-bottom:none}
+.poi-check{margin-top:2px;width:16px;height:16px;accent-color:var(--green);cursor:pointer;flex-shrink:0}
+.poi-info{flex:1}
+.poi-name{font-size:12px;font-weight:500}
+.poi-name.done-poi{text-decoration:line-through;color:var(--muted)}
+.poi-badge{font-size:10px;padding:2px 7px;border-radius:10px;display:inline-block;margin-top:2px}
+.poi-badge.resto{background:var(--amber-bg);color:var(--amber)}
+.poi-badge.sight{background:var(--blue-bg);color:var(--blue)}
+.poi-badge.activity{background:var(--green-bg);color:var(--green)}
+.poi-price-tag{font-size:11px;color:var(--muted);margin-top:2px}
+.poi-del{background:none;border:none;color:#ccc;cursor:pointer;font-size:15px;padding:0 2px;flex-shrink:0}
+.poi-del:hover{color:var(--red)}
+
+/* FORM */
+.add-form{background:var(--sand);border-radius:var(--rs);padding:11px;margin-top:7px;border:1px dashed var(--border);display:none}
+.add-form input,.add-form select{width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:6px;font-size:14px;font-family:inherit;background:#fff;margin-bottom:6px;color:var(--text)}
+.add-form input:focus,.add-form select:focus{outline:none;border-color:var(--navy)}
+.form-row2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.btn-save{background:var(--navy);color:#fff;border:none;border-radius:6px;padding:10px;font-size:13px;cursor:pointer;font-family:inherit;font-weight:500;width:100%;display:flex;align-items:center;justify-content:center;gap:5px;margin-top:2px}
+.btn-open-form{background:none;border:1px dashed var(--border);border-radius:var(--rs);padding:8px 12px;font-size:11px;cursor:pointer;font-family:inherit;color:var(--muted);width:100%;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:5px}
+.btn-open-form:active{border-color:var(--navy);color:var(--navy)}
+
+/* TRAJET */
+.trajet-card{background:var(--white);border-radius:var(--r);border:1px solid var(--border);padding:13px 14px;margin-bottom:10px}
+.trajet-route{font-size:13px;font-weight:500;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:7px}
+.trajet-route i{color:var(--sky);font-size:17px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.stat-box{background:var(--sand);border-radius:var(--rs);padding:9px 11px}
+.stat-box .lbl{font-size:10px;color:var(--muted);display:flex;align-items:center;gap:3px}
+.stat-box .lbl i{font-size:12px}
+.stat-box .val{font-size:13px;font-weight:500;margin-top:3px}
+.road-tip{font-size:11px;color:var(--muted);margin-top:9px;padding-top:9px;border-top:1px solid var(--border);line-height:1.6;display:flex;gap:6px}
+.road-tip i{flex-shrink:0;font-size:14px;margin-top:1px;color:var(--navy)}
+.route-total{background:var(--navy);border-radius:var(--r);padding:13px 14px;margin-top:10px}
+.route-total .stat-box{background:rgba(255,255,255,.1)}
+.route-total .stat-box .lbl{color:rgba(255,255,255,.5)}
+.route-total .stat-box .val{color:#fff}
+
+/* MAP Canvas */
+.map-wrap{margin:10px 0 6px;border-radius:var(--rs);overflow:hidden;border:1px solid var(--border);background:#e8f0f8;min-height:180px;position:relative}
+.map-wrap canvas{display:block;width:100%;border-radius:var(--rs)}
+.map-placeholder{display:flex;align-items:center;justify-content:center;height:180px;font-size:11px;color:var(--muted);flex-direction:column;gap:6px}
+.gmaps-btn{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#185fa5;text-decoration:none;border:1px solid #b5d4f4;padding:5px 11px;border-radius:var(--rs);font-weight:500;margin-top:6px;background:#fff}
+.gmaps-btn:active{background:var(--blue-bg)}
+
+/* BUDGET */
+.budget-hero{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:4px}
+.hero-box{background:var(--navy);border-radius:var(--r);padding:14px;color:#fff}
+.hero-box .bval{font-size:20px;font-weight:500}
+.hero-box .blbl{font-size:10px;opacity:.65;margin-top:2px}
+.two-stat{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:4px}
+.two-stat .stat-box .val{font-size:16px}
+.two-stat .stat-box:first-child .val{color:var(--green)}
+.two-stat .stat-box:last-child .val{color:var(--amber)}
+.bar-row{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.bar-lbl{font-size:11px;color:var(--muted);width:110px;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{flex:1;height:5px;background:var(--sand);border-radius:3px}
+.bar-fill{height:5px;border-radius:3px;transition:width .4s}
+.bar-val{font-size:11px;font-weight:500;text-align:right;flex-shrink:0;min-width:52px}
+
+/* LOISIRS */
+.loisir-item{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid var(--border)}
+.loisir-item:last-child{border-bottom:none}
+.loisir-check{margin-top:2px;width:17px;height:17px;accent-color:var(--purple);cursor:pointer;flex-shrink:0}
+.loisir-info{flex:1}
+.loisir-name{font-size:13px;font-weight:500}
+.loisir-name.done-loisir{text-decoration:line-through;color:var(--muted)}
+.loisir-meta{font-size:11px;color:var(--muted);margin-top:2px}
+.loisir-price-pill{font-size:11px;background:var(--purple-bg);color:var(--purple);padding:2px 8px;border-radius:12px;font-weight:500;display:inline-block;margin-top:3px}
+.loisir-del{background:none;border:none;color:#ccc;cursor:pointer;font-size:15px;padding:0 2px;flex-shrink:0}
+.loisir-del:hover{color:var(--red)}
+.loisir-total-box{background:var(--purple-bg);border-radius:var(--r);padding:14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.loisir-total-box .lt-lbl{font-size:12px;color:var(--purple);font-weight:500}
+.loisir-total-box .lt-val{font-size:20px;font-weight:500;color:var(--purple)}
+
+/* TIPS */
+.tips-group{margin-bottom:16px}
+.tips-title{font-size:13px;font-weight:500;display:flex;align-items:center;gap:7px;margin-bottom:7px;color:var(--navy)}
+.tips-title i{font-size:17px}
+.tip-item{display:flex;gap:9px;padding:9px 11px;background:var(--white);border-radius:var(--rs);border:1px solid var(--border);margin-bottom:5px}
+.tip-item i{font-size:17px;flex-shrink:0;margin-top:1px}
+.tip-text{font-size:12px;color:var(--muted);line-height:1.6}
+.tip-text strong{color:var(--text);font-weight:500}
+
+/* MÉTÉO */
+.meteo-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.meteo-card{background:var(--white);border-radius:var(--r);border:1px solid var(--border);padding:11px 13px}
+.meteo-city{font-size:12px;font-weight:500;margin-bottom:3px}
+.meteo-temp{font-size:20px;font-weight:500;color:var(--navy)}
+.meteo-desc{font-size:10px;color:var(--muted);margin-top:3px;line-height:1.5}
+.meteo-live{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--green);margin-top:4px;font-weight:500}
+.notice{background:var(--blue-bg);border:1px solid #b5d4f4;border-radius:var(--rs);padding:10px 13px;font-size:11px;color:var(--blue);margin-bottom:12px;display:flex;gap:7px;align-items:flex-start}
+.notice i{font-size:16px;flex-shrink:0;margin-top:1px}
+code{background:rgba(24,95,165,.12);padding:1px 5px;border-radius:4px;font-size:10px}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.content.active > *{animation:fadeUp .2s ease both}
+</style>
+</head>
+<body>
+
+<!-- ░░ MODAL TAUX ░░ -->
+<div class="modal-overlay" id="rateModal">
+  <div class="modal-box">
+    <h3><i class="ti ti-currency-dollar"></i> Taux de change</h3>
+    <p>Combien vaut 1 dollar en euros ?</p>
+    <input type="number" id="rateInput" step="0.001" min="0.5" max="2" placeholder="ex: 0.920">
+    <div class="modal-btns">
+      <button class="btn-cancel-m" onclick="closeModal('rateModal')">Annuler</button>
+      <button class="btn-confirm" onclick="confirmRate()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ░░ MODAL LOISIR ░░ -->
+<div class="modal-overlay" id="loisirModal">
+  <div class="modal-box">
+    <h3><i class="ti ti-ticket"></i> Ajouter un loisir</h3>
+    <p>Activité, parc, spectacle, visite…</p>
+    <input type="text" id="l-name" placeholder="Nom de l'activité">
+    <select id="l-city">
+      <option value="">-- Ville / Étape --</option>
+      <option>San Francisco</option><option>Mariposa / Yosemite</option>
+      <option>Mammoth Lakes</option><option>Amargosa Valley / Death Valley</option>
+      <option>Apple Valley / Zion</option><option>Panguitch / Bryce Canyon</option>
+      <option>Kayenta / Monument Valley</option><option>Grand Canyon</option>
+      <option>Las Vegas</option><option>Los Angeles</option>
+    </select>
+    <input type="number" id="l-price-eur" placeholder="Prix en € (ex: 45)" min="0" step="0.5">
+    <input type="text" id="l-note" placeholder="Note (ex: résa obligatoire)">
+    <div class="modal-btns">
+      <button class="btn-cancel-m" onclick="closeModal('loisirModal')">Annuler</button>
+      <button class="btn-confirm" onclick="saveLoisir()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ░░ HEADER ░░ -->
+<div class="header">
+  <div class="header-top">
+    <div class="header-icon"><i class="ti ti-map-2"></i></div>
+    <div>
+      <h1>Road Trip USA</h1>
+      <p>Californie · Utah · Nevada · Arizona · 14–30 sept 2025</p>
+    </div>
+  </div>
+  <div class="rate-bar">
+    <i class="ti ti-currency-dollar" style="font-size:14px"></i>
+    1&nbsp;$&nbsp;=&nbsp;<span class="rate-val" id="rateDisplay">0,92&nbsp;€</span>
+    <button class="rate-btn" id="rateBtnHeader" onclick="openModal('rateModal')">✏️ Modifier</button>
+  </div>
+  <div class="stat-row">
+    <div class="stat-pill"><div class="val">10</div><div class="lbl">Étapes</div></div>
+    <div class="stat-pill"><div class="val">2 695 km</div><div class="lbl">Route</div></div>
+    <div class="stat-pill"><div class="val" id="grandTotalDisplay">—</div><div class="lbl">Total séjour</div></div>
+    <div class="stat-pill"><div class="val" id="doneCount">0/10</div><div class="lbl">Faites</div></div>
+  </div>
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('hotels',this)"><i class="ti ti-building"></i>Hôtels</div>
+    <div class="tab" onclick="switchTab('trajets',this)"><i class="ti ti-route"></i>Trajets</div>
+    <div class="tab" onclick="switchTab('loisirs',this)"><i class="ti ti-confetti"></i>Loisirs</div>
+    <div class="tab" onclick="switchTab('budget',this)"><i class="ti ti-wallet"></i>Budget</div>
+    <div class="tab" onclick="switchTab('tips',this)"><i class="ti ti-bulb"></i>Conseils</div>
+    <div class="tab" onclick="switchTab('meteo',this)"><i class="ti ti-sun"></i>Météo</div>
+  </div>
+</div>
+
+<!-- ░░░░░░░░░░ HÔTELS ░░░░░░░░░░ -->
+<div id="hotels" class="content active">
+
+<div class="section-lbl">Étape 1 · 14–15 sept</div>
+<div class="card" id="card-1">
+  <div class="check-row">
+    <div class="stop-header" style="margin-bottom:0;flex:1">
+      <div class="stop-num">1</div>
+      <div><div class="stop-title">San Francisco</div><div class="stop-dates">14 & 15 septembre</div></div>
+    </div>
+    <label class="check-lbl"><input type="checkbox" onchange="toggleDone(1,this)"><span>Fait ✓</span></label>
+  </div>
+  <div style="margin-top:9px">
+    <div class="hotel-name">Cow Hollow Inn and Suites</div>
+    <div class="hotel-addr">2190 Lombard Street, Quartier du port de plaisance, SF CA 94123</div>
+    <div class="tags"><span class="tag tag-paid">✓ Payé</span><span class="tag tag-nocancel">Non annulable</span></div>
+    <div class="price-row"><span class="price">515,32 €</span><span class="price-conv" data-eur="515.32"></span><span class="price-sub">/ séjour</span></div>
+    <a class="booking-btn" href="https://www.booking.com/hotel/us/cow-hollow-inn-and-suites.fr.html" target="_blank"><i class="ti ti-external-link"></i>Booking</a>
+  </div>
+  <div class="poi-list">
+    <div class="poi-title"><i class="ti ti-map-pin"></i> Restaurants & Lieux</div>
+    <div id="poi-items-1">
+      <div class="poi-item"><input type="checkbox" class="poi-check" onchange="togglePoi(this)"><div class="poi-info"><div class="poi-name">Fisherman's Wharf</div><span class="poi-badge sight">À voir</span><div class="poi-price-tag">Gratuit</div></div></div>
+      <div class="poi-item"><input type="checkbox" class="poi-check" onchange="togglePoi(this)"><div class="poi-info"><div class="poi-name">Alcatraz</div><span class="poi-badge activity">Activité</span><div class="poi-price-tag">~$45/pers · Résa obligatoire</div></div></div>
+      <div class="poi-item"><input type="checkbox" class="poi-check" onchange="togglePoi(this)"><div class="poi-info"><div class="poi-name">Boudin Sourdough Bakery</div><span class="poi-badge resto">Restaurant</span><div class="poi-price-tag">~$15-25/pers</div></div></div>
+    </div>
+    <button class="btn-open-form" onclick="toggleForm('form-1')"><i class="ti ti-plus"></i> Ajouter un lieu / restaurant</button>
+    <div class="add-form" id="form-1">
+      <input type="text" id="fname-1" placeholder="Nom du lieu ou restaurant">
+      <div class="form-row2">
+        <select id="ftype-1"><option value="sight">À voir</option><option value="resto">Restaurant</option><option value="activity">Activité</option></select>
+        <input type="text" id="fprice-1" placeholder="Prix (ex: ~$30/pers)">
+      </div>
+      <button class="btn-save" onclick="addPoi(1)"><i class="ti ti-check"></i> Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<div class="section-lbl">Étape 2 · 16–17 sept</div>
+<div class="card" id="card-2">
+  <div class="check-row">
+    <div class="stop-header" style="margin-bottom:0;flex:1">
+      <div class="stop-num">2</div>
+      <div><div class="stop-title">Mariposa / Yosemite</div><div class="stop-dates">16 & 17 septembre</div></div>
+    </div>
+    <label class="check-lbl"><input type="checkbox" onchange="toggleDone(2,this)"><span>Fait ✓</span></label>
+  </div>
+  <div style="margin-top:9px">
+    <div class="hotel-name">Quality Inn Yosemite Valley Gateway</div>
+    <div class="hotel-addr">4994 Bullion Street, Mariposa CA 95338</div>
+    <div class="tags"><span class="tag tag-paid">✓ Payé</span><span class="tag tag-nocancel">Non annulable</span></div>
+    <div class="price-row"><span class="price">304,56 €</span><span class="price-conv" data-eur="304.56"></span><span class="price-sub">/ séjour</span></div>
+    <a class="booking-btn" href="https://www.booking.com/hotel/us/quality-inn-yosemite-valley.fr.html" target="_blank"><i class="ti ti-external-link"></i>Booking</a>
+  </div>
+  <div class="poi-list">
+    <div class="poi-title"><i class="ti ti-map-pin"></i> Restaurants & Lieux</div>
+    <div id="poi-items-2">
+      <div class="poi-item"><input type="checkbox" class="poi-check" onchange="togglePoi(this)"><div class="poi-info"><div class="poi-name">Yosemite Valley & Half Dome View</div><span class="poi-badge sight">À voir</span><div class="poi-price-tag">America Pass · Timed entry obligatoire</div></div></div>
+      <div class="poi-item"><input type="checkbox" class="poi-check" onchange="togglePoi(this)"><div class="poi-info"><div class="poi-name">Valley Lodge Bar</div><span class="poi-badge resto">Restaurant</span><div class="poi-price-tag">~$20-35/pers</div></div></div>
+    </div>
+    <button class="btn-open-form" onclick="toggleForm('form-2')"><i class="ti ti-plus"></i> Ajouter un lieu / restaurant</button>
+    <div class="add-form" id="form-2">
+      <input type="text" id="fname-2" placeholder="Nom du lieu ou restaurant">
+      <div class="form-row2"><select id="ftype-2"><option value="sight">À voir</option><option value="resto">Restaurant</option><option value="activity">Activité</option></select><input type="text" id="fprice-2" placeholder="Prix"></div>
+      <button class="btn-save" onclick="addPoi(2)"><i class="ti ti-check"></i> Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<div class="section-lbl">Étape 3 · 18 sept</div>
+<div class="card" id="card-3">
+  <div class="check-row">
+    <div class="stop-header" style="margin-bottom:0;flex:1">
+      <div class="stop-num">3</div>
+      <div><div class="stop-title">Mammoth Lakes</div><div class="stop-dates">18 septembre</div></div>
+    </div>
+    <label class="check-lbl"><input type="checkbox" onchange="toggleDone(3,this)"><span>Fait ✓</span></label>
+  </div>
+  <div style="margin-top:9px">
+    <div class="hotel-name">Holiday Haus</div>
+    <div class="hotel-addr">3905 Main Street, Mammoth Lakes CA 93546</div>
+    <div class="tags"><span class="tag tag-unpaid">Non payé</span><span class="tag tag-cancel">Annulable 15/09</span></div>
+    <div class="price-row"><span class="price">157 €</span><span class="price-conv" data-eur="157"></span><span class="price-sub">/ nuit</span></div>
+    <a class="booking-btn" href="https://www.booking.com/hotel/us/holiday-haus.fr.html" target="_blank"><i class="ti ti-external-link"></i>Booking</a>
+  </div>
+  <div class="poi-list">
+    <div class="poi-title"><i class="ti ti-map-pin"></i> Restaurants & Lieux</div>
+    <div id="poi-items-3">
+      <div class="poi-item"><input type="checkbox" class="poi-check" onchange="togglePoi(this)"><div class="poi-info"><div class="poi-name">Devils Postpile National Monument</div><span class="poi-badge sight">À voir</span><div class="poi-price-tag">~$10 navette obligatoire</div></div></div>
+      <div class="poi-item"><input type="checkbox" class="poi-check" onchange="togglePoi(this)"><div class="poi-info"><div class="poi-name">Mammoth Brewing Company</div><span class="poi-badge resto">Restaurant</span><div class="poi-price-tag">~$20-30/pers</div></div></div>
+    </div>
+    <button class="btn-open-form" onclick="toggleForm('form-3')"><i class="ti ti-plus"></i> Ajouter un lieu / restaurant</button>
+    <div class="add-form" id="form-3">
+      <input type="text" id="fname-3" placeholder="Nom du lieu ou restaurant">
+      <div class="form-row2"><select id="ftype-3"><option value="sight">À voir</option><option value="resto">Restaurant</option><option value="activity">Activité</option></select><input type="text" id="fprice-3" placeholder="Prix"></div>
+      <button class="btn-save" onclick="addPoi(3)"><i class="ti ti-check"></i> Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<div class="section-lbl">Étape 4 · 19 sept</div>
+<div class="card" id="card-4">
+  <div class="check-row">
+    <div class="stop-header" style="margin-bottom:0;flex:1">
+      <div class="stop-num">4</div>
+      <div><div class="stop-title">Amargosa Valley · Death Valley</div><div class="stop-dates">19 septembre</div></div>
+    </div>
+    <label class="check-lbl"><input type="checkbox" onchange="toggleDone(4,this)"><span>Fait ✓</span></label>
+  </div>
+  <div style="margin-top:9px">
+    <div class="hotel-name">Longstreet Inn & Casino</div>
+    <div class="hotel-addr">4400 South Highway 373, Amargosa Valley NV 89020</div>
+    <div class="tags"><span class="tag tag-unpaid">Non payé</span><span class="tag tag-cancel">Annulable 17/09</span></div>
+    <div class="price-row"><span class="price">95 €</span><span class="price-conv" data-eur="95"></span><span class="price-sub">/ nuit</span></div>
+    <a class="booking-btn" href="https://www.booking.com/hotel/us/longstreet-inn-and-casino.fr.html" target="_blank"><i class="ti ti-external-link"></i>Booking</a>
+  </div>
+  <div class="poi-list">
+    <div class="poi-title"><i class="ti ti-map-pin"></i> Restaurants & Lieux</div>
+    <div id="poi-items-4">
+      <div class="poi-item"><input type="checkbox" class="poi-check" onchange="togglePoi(this)"><div class="poi-info"><div class="poi-name">Badwater Basin (−86m)</div><span class="poi-badge sight">À voir</span><div class="poi-price-tag">Gratuit · Point le plus bas d'Amérique du Nord</div></div></div>
+      <div class="poi-item"><input type="checkbox" class="poi-check" onchange="togglePoi(this)"><div class="poi-info"><div class="poi-name">Zabriskie Point (lever de soleil)</div><span class="poi-badge sight">À voir</span><div class="poi-price-tag">Gratuit · Arriver 30 min avant le lever</div></div></div>
+    </div>
+    <button class="btn-open-form" onclick="toggleForm('form-4')"><i class="ti ti-plus"></i> Ajouter un lieu / restaurant</button>
+    <div class="add-form" id="form-4">
+      <input type="text" id="fname-4" placeholder="Nom du lieu ou restaurant">
+      <div class="form-row2"><select id="ftype-4"><option value="sight">À voir</option><option value="resto">Restaurant</option><option value="activity">Activité</option></select><input type="text" id="fprice-4" placeholder="Prix"></div>
+      <button class="btn-save" onclick="addPoi(4)"><i class="ti ti-check"></i> Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<div class="section-lbl">Étape 5 · 20–21 sept</div>
+<div class="card" id="card-5">
+  <div class="check-row">
+    <div class="stop-header" style="margin-bottom:0;flex:1">
+      <div class="stop-num">5</div>
+      <div><div class="stop-title">Apple Valley · Zion</div><div class="stop-dates">20 & 21 septembre</div></div>
+    </div>
+    <label class="check-lbl"><input type="checkbox" onchange="toggleDone(5,this)"><span>Fait ✓</span></label>
+  </div>
+  <div style="margin-top:9px">
+    <div class="hotel-name">Gooseberry Lodges Zion National Park Area</div>
+    <div class="hotel-addr">1752 W. Plains Drive, Apple Valley UT 84737</div>
+    <div class="tags"><span class="tag tag-unpaid">Non payé</span><span class="tag tag-cancel">Annulable 16/09</span></div>
+    <div class="price-row"><span class="price">232 €</span><span class="price-conv" data-eur="232"></span><span class="price-sub">/ séjour</span></div>
+    <a class="booking-btn" href="https://www.booking.com/hotel/us/gooseberry-lodges.fr.html" target="_blank"><i class="ti ti-external-link"></i>Booking</a>
+  </div>
+  <div class="poi-list">
+    <div class="poi-title"><i class="ti ti-map-pin"></i> Restaurants & Lieux</div>
+    <div id="poi-items-5">
+      <div class="poi-item"><input type="checkbox" class="poi-check" onchange="togglePoi(this)"><div class="poi-info"><div class="poi-name">Angel's Landing</div><span class="poi-badge activity">Activité</span><div class="poi-price-tag">Permit ~$6 + America Pass · 8km</div></div></div>
+      <div class="poi-item"><input type="checkbox" class="poi-check" onchange="togglePoi(this)"><div class="poi-info"><div class="poi-name">The Narrows</div><span class="poi-badge activity">Activité</span><div class="poi-price-tag">Gratuit · Location bâtons ~$18</div></div></div>
+      <div class="poi-item"><input type="checkbox" class="poi-check" onchange="togglePoi(this)"><div class="poi-info"><div class="poi-name">Zion Pizza & Noodle</div><span class="poi-badge resto">Restaurant</span><div class="poi-price-tag">~$18-28/pers · Springdale</div></div></div>
+    </div>
+    <button class="btn-open-form" onclick="toggleForm('form-5')"><i class="ti ti-plus"></i> Ajouter un lieu / restaurant</button>
+    <div class="add-form" id="form-5">
+      <input type="text" id="fname-5" placeholder="Nom du lieu ou restaurant">
+      <div class="form-row2"><select id="ftype-5"><option value="sight">À voir</option><option value="resto">Restaurant</option><option value="activity">Activité</option></select><input type="text" id="fprice-5" placeholder="Prix"></div>
+      <button class="btn-save" onclick="addPoi(5)"><i class="ti ti-check"></i> Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<div class="section-lbl">Étape 6 · 22–23 sept</div>
+<div class="card" id="card-6">
+  <div class="check-row">
+    <div class="stop-header" style="margin-bottom:0;flex:1">
+      <div class="stop-num">6</div>
+      <div><div class="stop-title">Panguitch · Bryce Canyon</div><div class="stop-dates">22 & 23 septembre</div></div>
+    </div>
+    <label class="check-lbl"><input type="checkbox" onchange="toggleDone(6,this)"><span>Fait ✓</span></label>
+  </div>
+  <div style="margin-top:9px">
+    <div class="hotel-name">Purple Sage Motel</div>
+    <div class="hotel-addr">132 East Center, Panguitch UT 84759</div>
+    <div class="tags"><span class="tag tag-unpaid">Non payé</span><span class="tag tag-cancel">Annulable 20/09</span></div>
+    <div class="price-row"><span class="price">207 €</span><span class="price-conv" data-eur="207"></span><span class="price-sub">/ séjour</span></div>
+    <a class="booking-btn" href="https://www.booking.com/hotel/us/purple-sage-motel.fr.html" target="_blank"><i class="ti ti-external-link"></i>Booking</a>
+  </div>
+  <div class="poi-list">
+    <div class="poi-title"><i class="ti ti-map-pin"></i> Restaurants & Lieux</div>
+    <div id="poi-items-6">
+      <div class="poi-item"><input type="checkbox" class="poi-check" onchange="togglePoi(this)"><div class="poi-info"><div class="poi-name">Sunrise Point — hoodoos</div><span class="poi-badge sight">À voir</span><div class="poi-price-tag">America Pass · Vue iconique</div></div></div>
+      <div class="poi-item"><input type="checkbox" class="poi-check" onchange="togglePoi(this)"><div class="poi-info"><div class="poi-name">Queens Garden Trail</div><span class="poi-badge activity">Activité</span><div class="poi-price-tag">Gratuit · 4.8km · Facile</div></div></div>
+    </div>
+    <button class="btn-open-form" onclick="toggleForm('form-6')"><i class="ti ti-plus"></i> Ajouter un lieu / restaurant</button>
+    <div class="add-form" id="form-6">
+      <input type="text" id="fname-6" placeholder="Nom du lieu ou restaurant">
+      <div class="form-row2"><select id="ftype-6"><option value="sight">À voir</option><option value="resto">Restaurant</option><option value="activity">Activité</option></select><input type="text" id="fprice-6" placeholder="Prix"></div>
+      <button class="btn-save" onclick="addPoi(6)"><i class="ti ti-check"></i> Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<div class="section-lbl">Étape 7 · 24 sept</div>
+<div class="card" id="card-7">
+  <div class="check-row">
+    <div class="stop-header" style="margin-bottom:0;flex:1">
+      <div class="stop-num">7</div>
+      <div><div class="stop-title">Kayenta · Monument Valley</div><div class="stop-dates">24 septembre</div></div>
+    </div>
+    <label class="check-lbl"><input type="checkbox" onchange="toggleDone(7,this)"><span>Fait ✓</span></label>
+  </div>
+  <div style="margin-top:9px">
+    <div class="hotel-name">Wetherill Inn</div>
+    <div class="hotel-addr">Highway 163, Kayenta AZ 86033</div>
+    <div class="tags"><span class="tag tag-unpaid">Non payé</span><span class="tag tag-cancel">Annulable 22/09</span></div>
+    <div class="price-row"><span class="price">195 €</span><span class="price-conv" data-eur="195"></span><span class="price-sub">/ nuit</span></div>
+    <a class="booking-btn" href="https://www.booking.com/hotel/us/wetherill-inn.fr.html" target="_blank"><i class="ti ti-external-link"></i>Booking</a>
+  </div>
+  <div class="poi-list">
+    <div class="poi-title"><i class="ti ti-map-pin"></i> Restaurants & Lieux</div>
+    <div id="poi-items-7">
+      <div class="poi-item"><input type="checkbox" class="poi-check" onchange="togglePoi(this)"><div class="poi-info"><div class="poi-name">Monument Valley Navajo Tribal Park</div><span class="poi-badge sight">À voir</span><div class="poi-price-tag">~$20/véhicule · Tour guidé ~$50+</div></div></div>
+      <div class="poi-item"><input type="checkbox" class="poi-check" onchange="togglePoi(this)"><div class="poi-info"><div class="poi-name">Antelope Canyon (Page)</div><span class="poi-badge activity">Activité</span><div class="poi-price-tag">~$60-80/pers · Résa obligatoire</div></div></div>
+      <div class="poi-item"><input type="checkbox" class="poi-check" onchange="togglePoi(this)"><div class="poi-info"><div class="poi-name">Horseshoe Bend (Page)</div><span class="poi-badge sight">À voir</span><div class="poi-price-tag">~$10 parking · 30 min AR</div></div></div>
+    </div>
+    <button class="btn-open-form" onclick="toggleForm('form-7')"><i class="ti ti-plus"></i> Ajouter un lieu / restaurant</button>
+    <div class="add-form" id="form-7">
+      <input type="text" id="fname-7" placeholder="Nom du lieu ou restaurant">
+      <div class="form-row2"><select id="ftype-7"><option value="sight">À voir</option><option value="resto">Restaurant</option><option value="activity">Activité</option></select><input type="text" id="fprice-7" placeholder="Prix"></div>
+      <button class="btn-save" onclick="addPoi(7)"><i class="ti ti-check"></i> Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<div class="section-lbl">Étape 8 · 25–26 sept</div>
+<div class="card" id="card-8">
+  <div class="check-row">
+    <div class="stop-header" style="margin-bottom:0;flex:1">
+      <div class="stop-num">8</div>
+      <div><div class="stop-title">Grand Canyon · Williams</div><div class="stop-dates">25 & 26 septembre</div></div>
+    </div>
+    <label class="check-lbl"><input type="checkbox" onchange="toggleDone(8,this)"><span>Fait ✓</span></label>
+  </div>
+  <div style="margin-top:9px">
+    <div class="hotel-name">SureStay Hotel by Best Western Williams</div>
+    <div class="hotel-addr">800 E Route 66, Williams AZ 86046-3002</div>
+    <div class="tags"><span class="tag tag-unpaid">Non payé</span><span class="tag tag-cancel">Annulable 23/09</span></div>
+    <div class="price-row"><span class="price">157 €</span><span class="price-conv" data-eur="157"></span><span class="price-sub">/ séjour</span></div>
+    <a class="booking-btn" href="https://www.booking.com/hotel/us/super-8-williams-grand.fr.html" target="_blank"><i class="ti ti-external-link"></i>Booking</a>
+  </div>
+  <div class="poi-list">
+    <div class="poi-title"><i class="ti ti-map-pin"></i> Restaurants & Lieux</div>
+    <div id="poi-items-8">
+      <div class="poi-item"><input type="checkbox" class="poi-check" onchange="togglePoi(this)"><div class="poi-info"><div class="poi-name">Grand Canyon South Rim</div><span class="poi-badge sight">À voir</span><div class="poi-price-tag">America Pass · Mather Point + Bright Angel Trail</div></div></div>
+      <div class="poi-item"><input type="checkbox" class="poi-check" onchange="togglePoi(this)"><div class="poi-info"><div class="poi-name">Grand Canyon Railway</div><span class="poi-badge activity">Activité</span><div class="poi-price-tag">~$70-120/pers · Train historique</div></div></div>
+    </div>
+    <button class="btn-open-form" onclick="toggleForm('form-8')"><i class="ti ti-plus"></i> Ajouter un lieu / restaurant</button>
+    <div class="add-form" id="form-8">
+      <input type="text" id="fname-8" placeholder="Nom du lieu ou restaurant">
+      <div class="form-row2"><select id="ftype-8"><option value="sight">À voir</option><option value="resto">Restaurant</option><option value="activity">Activité</option></select><input type="text" id="fprice-8" placeholder="Prix"></div>
+      <button class="btn-save" onclick="addPoi(8)"><i class="ti ti-check"></i> Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<div class="section-lbl">Étape 9 · 27–28 sept</div>
+<div class="card" id="card-9">
+  <div class="check-row">
+    <div class="stop-header" style="margin-bottom:0;flex:1">
+      <div class="stop-num">9</div>
+      <div><div class="stop-title">Las Vegas</div><div class="stop-dates">27 & 28 septembre</div></div>
+    </div>
+    <label class="check-lbl"><input type="checkbox" onchange="toggleDone(9,this)"><span>Fait ✓</span></label>
+  </div>
+  <div style="margin-top:9px">
+    <div class="hotel-name">Excalibur Hotel & Casino</div>
+    <div class="hotel-addr">3850 Las Vegas Blvd South, Strip NV 89109</div>
+    <div class="tags"><span class="tag tag-unpaid">Non payé</span><span class="tag tag-cancel">Annulable 23/09</span><span class="tag tag-neutral">+ Resort fees ~$25/nuit</span></div>
+    <div class="price-row"><span class="price">123 €</span><span class="price-conv" data-eur="123"></span><span class="price-sub">/ séjour hors taxes</span></div>
+    <a class="booking-btn" href="https://www.booking.com/hotel/us/excalibur.fr.html" target="_blank"><i class="ti ti-external-link"></i>Booking</a>
+  </div>
+  <div class="poi-list">
+    <div class="poi-title"><i class="ti ti-map-pin"></i> Restaurants & Lieux</div>
+    <div id="poi-items-9">
+      <div class="poi-item"><input type="checkbox" class="poi-check" onchange="togglePoi(this)"><div class="poi-info"><div class="poi-name">The Strip la nuit</div><span class="poi-badge sight">À voir</span><div class="poi-price-tag">Gratuit</div></div></div>
+      <div class="poi-item"><input type="checkbox" class="poi-check" onchange="togglePoi(this)"><div class="poi-info"><div class="poi-name">Hoover Dam</div><span class="poi-badge sight">À voir</span><div class="poi-price-tag">~$10 parking · 45 min de LV</div></div></div>
+      <div class="poi-item"><input type="checkbox" class="poi-check" onchange="togglePoi(this)"><div class="poi-info"><div class="poi-name">Gordon Ramsay Fish & Chips</div><span class="poi-badge resto">Restaurant</span><div class="poi-price-tag">~$25-40/pers · Linq Hotel</div></div></div>
+    </div>
+    <button class="btn-open-form" onclick="toggleForm('form-9')"><i class="ti ti-plus"></i> Ajouter un lieu / restaurant</button>
+    <div class="add-form" id="form-9">
+      <input type="text" id="fname-9" placeholder="Nom du lieu ou restaurant">
+      <div class="form-row2"><select id="ftype-9"><option value="sight">À voir</option><option value="resto">Restaurant</option><option value="activity">Activité</option></select><input type="text" id="fprice-9" placeholder="Prix"></div>
+      <button class="btn-save" onclick="addPoi(9)"><i class="ti ti-check"></i> Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<div class="section-lbl">Étape 10 · 29–30 sept</div>
+<div class="card" id="card-10">
+  <div class="check-row">
+    <div class="stop-header" style="margin-bottom:0;flex:1">
+      <div class="stop-num">10</div>
+      <div><div class="stop-title">Los Angeles</div><div class="stop-dates">29 & 30 septembre</div></div>
+    </div>
+    <label class="check-lbl"><input type="checkbox" onchange="toggleDone(10,this)"><span>Fait ✓</span></label>
+  </div>
+  <div style="margin-top:9px">
+    <div class="hotel-name">Sirtaj Hotel</div>
+    <div class="hotel-addr">120 South Reeves Drive, Beverly Hills CA 90212</div>
+    <div class="tags"><span class="tag tag-paid">✓ Payé</span><span class="tag tag-nocancel">Non annulable</span></div>
+    <div class="price-row"><span class="price">246,71 €</span><span class="price-conv" data-eur="246.71"></span><span class="price-sub">/ séjour</span></div>
+    <a class="booking-btn" href="https://www.booking.com/hotel/us/sirtaj.fr.html" target="_blank"><i class="ti ti-external-link"></i>Booking</a>
+  </div>
+  <div class="poi-list">
+    <div class="poi-title"><i class="ti ti-map-pin"></i> Restaurants & Lieux</div>
+    <div id="poi-items-10">
+      <div class="poi-item"><input type="checkbox" class="poi-check" onchange="togglePoi(this)"><div class="poi-info"><div class="poi-name">Rodeo Drive (Beverly Hills)</div><span class="poi-badge sight">À voir</span><div class="poi-price-tag">Gratuit · 2 min à pied</div></div></div>
+      <div class="poi-item"><input type="checkbox" class="poi-check" onchange="togglePoi(this)"><div class="poi-info"><div class="poi-name">Griffith Observatory</div><span class="poi-badge sight">À voir</span><div class="poi-price-tag">Gratuit · Vue panoramique + panneau Hollywood</div></div></div>
+      <div class="poi-item"><input type="checkbox" class="poi-check" onchange="togglePoi(this)"><div class="poi-info"><div class="poi-name">In-N-Out Burger</div><span class="poi-badge resto">Restaurant</span><div class="poi-price-tag">~$10-15/pers · Incontournable</div></div></div>
+    </div>
+    <button class="btn-open-form" onclick="toggleForm('form-10')"><i class="ti ti-plus"></i> Ajouter un lieu / restaurant</button>
+    <div class="add-form" id="form-10">
+      <input type="text" id="fname-10" placeholder="Nom du lieu ou restaurant">
+      <div class="form-row2"><select id="ftype-10"><option value="sight">À voir</option><option value="resto">Restaurant</option><option value="activity">Activité</option></select><input type="text" id="fprice-10" placeholder="Prix"></div>
+      <button class="btn-save" onclick="addPoi(10)"><i class="ti ti-check"></i> Enregistrer</button>
+    </div>
+  </div>
+</div>
+</div><!-- /hotels -->
+
+<!-- ░░░░░░░░░░ TRAJETS ░░░░░░░░░░ -->
+<div id="trajets" class="content">
+
+<!-- Carte générale itinéraire complet -->
+<div class="card" style="padding:10px 12px">
+  <div style="font-size:12px;font-weight:500;color:var(--navy);margin-bottom:6px"><i class="ti ti-map"></i> Itinéraire complet</div>
+  <div class="map-wrap" id="map-full" style="min-height:220px"><div class="map-placeholder"><i class="ti ti-map-2" style="font-size:28px;opacity:.3"></i>Passe sur l'onglet Trajets pour charger les cartes</div></div>
+  <div style="font-size:10px;color:var(--muted);margin-top:6px;text-align:center">~2 695 km · 9 trajets · ~30h de conduite</div>
+  <a class="gmaps-btn" href="https://www.google.com/maps/dir/San+Francisco,CA/Mariposa,CA/Mammoth+Lakes,CA/Amargosa+Valley,NV/Apple+Valley,UT/Panguitch,UT/Kayenta,AZ/Williams,AZ/Las+Vegas,NV/Los+Angeles,CA" target="_blank"><i class="ti ti-brand-google-maps"></i> Ouvrir l'itinéraire complet dans Google Maps</a>
+</div>
+
+<!-- Trajet 1 -->
+<div class="trajet-card">
+  <div class="trajet-route"><i class="ti ti-arrow-right"></i> San Francisco → Mariposa</div>
+  <div class="map-wrap" id="map-1"><div class="map-placeholder"><i class="ti ti-map" style="font-size:22px;opacity:.25"></i>Carte OpenStreetMap</div></div>
+  <a class="gmaps-btn" href="https://www.google.com/maps/dir/San+Francisco,CA/Mariposa,CA" target="_blank"><i class="ti ti-brand-google-maps"></i> Ouvrir dans Google Maps</a>
+  <div class="grid2" style="margin-top:8px">
+    <div class="stat-box"><div class="lbl"><i class="ti ti-road"></i> Distance</div><div class="val">~270 km</div></div>
+    <div class="stat-box"><div class="lbl"><i class="ti ti-clock"></i> Durée</div><div class="val">~3h</div></div>
+    <div class="stat-box"><div class="lbl"><i class="ti ti-route"></i> Route</div><div class="val">US-101, CA-99</div></div>
+    <div class="stat-box"><div class="lbl"><i class="ti ti-droplet"></i> Carburant</div><div class="val">~$22 · <span class="usd-to-eur" data-usd="22"></span></div></div>
+  </div>
+  <div class="road-tip"><i class="ti ti-info-circle"></i>Porte de Yosemite. Timed entry ticket obligatoire sur recreation.gov.</div>
+</div>
+
+<!-- Trajet 2 -->
+<div class="trajet-card">
+  <div class="trajet-route"><i class="ti ti-arrow-right"></i> Mariposa → Mammoth Lakes</div>
+  <div class="map-wrap" id="map-2"><div class="map-placeholder"><i class="ti ti-map" style="font-size:22px;opacity:.25"></i>Carte OpenStreetMap</div></div>
+  <a class="gmaps-btn" href="https://www.google.com/maps/dir/Mariposa,CA/Mammoth+Lakes,CA" target="_blank"><i class="ti ti-brand-google-maps"></i> Ouvrir dans Google Maps</a>
+  <div class="grid2" style="margin-top:8px">
+    <div class="stat-box"><div class="lbl"><i class="ti ti-road"></i> Distance</div><div class="val">~200 km</div></div>
+    <div class="stat-box"><div class="lbl"><i class="ti ti-clock"></i> Durée</div><div class="val">~2h30</div></div>
+    <div class="stat-box"><div class="lbl"><i class="ti ti-route"></i> Route</div><div class="val">CA-140, US-395</div></div>
+    <div class="stat-box"><div class="lbl"><i class="ti ti-droplet"></i> Carburant</div><div class="val">~$16 · <span class="usd-to-eur" data-usd="16"></span></div></div>
+  </div>
+  <div class="road-tip"><i class="ti ti-mountain"></i>Tioga Pass (3031m) si ouvert. Vérifier nps.gov/yose la veille.</div>
+</div>
+
+<!-- Trajet 3 -->
+<div class="trajet-card">
+  <div class="trajet-route"><i class="ti ti-arrow-right"></i> Mammoth Lakes → Amargosa Valley</div>
+  <div class="map-wrap" id="map-3"><div class="map-placeholder"><i class="ti ti-map" style="font-size:22px;opacity:.25"></i>Carte OpenStreetMap</div></div>
+  <a class="gmaps-btn" href="https://www.google.com/maps/dir/Mammoth+Lakes,CA/Amargosa+Valley,NV" target="_blank"><i class="ti ti-brand-google-maps"></i> Ouvrir dans Google Maps</a>
+  <div class="grid2" style="margin-top:8px">
+    <div class="stat-box"><div class="lbl"><i class="ti ti-road"></i> Distance</div><div class="val">~380 km</div></div>
+    <div class="stat-box"><div class="lbl"><i class="ti ti-clock"></i> Durée</div><div class="val">~4h</div></div>
+    <div class="stat-box"><div class="lbl"><i class="ti ti-route"></i> Route</div><div class="val">US-395, NV-373</div></div>
+    <div class="stat-box"><div class="lbl"><i class="ti ti-droplet"></i> Carburant</div><div class="val">~$30 · <span class="usd-to-eur" data-usd="30"></span></div></div>
+  </div>
+  <div class="road-tip"><i class="ti ti-alert-triangle" style="color:#e24b4a"></i>Faire le plein à Beatty NV. 4L d'eau minimum. Chaleur extrême.</div>
+</div>
+
+<!-- Trajet 4 -->
+<div class="trajet-card">
+  <div class="trajet-route"><i class="ti ti-arrow-right"></i> Amargosa Valley → Apple Valley (Zion)</div>
+  <div class="map-wrap" id="map-4"><div class="map-placeholder"><i class="ti ti-map" style="font-size:22px;opacity:.25"></i>Carte OpenStreetMap</div></div>
+  <a class="gmaps-btn" href="https://www.google.com/maps/dir/Amargosa+Valley,NV/Apple+Valley,UT" target="_blank"><i class="ti ti-brand-google-maps"></i> Ouvrir dans Google Maps</a>
+  <div class="grid2" style="margin-top:8px">
+    <div class="stat-box"><div class="lbl"><i class="ti ti-road"></i> Distance</div><div class="val">~280 km</div></div>
+    <div class="stat-box"><div class="lbl"><i class="ti ti-clock"></i> Durée</div><div class="val">~3h</div></div>
+    <div class="stat-box"><div class="lbl"><i class="ti ti-route"></i> Route</div><div class="val">I-15 N, UT-9</div></div>
+    <div class="stat-box"><div class="lbl"><i class="ti ti-droplet"></i> Carburant</div><div class="val">~$22 · <span class="usd-to-eur" data-usd="22"></span></div></div>
+  </div>
+  <div class="road-tip"><i class="ti ti-info-circle"></i>Faire le plein à Las Vegas sur le trajet. Navette gratuite dans Zion Canyon.</div>
+</div>
+
+<!-- Trajet 5 -->
+<div class="trajet-card">
+  <div class="trajet-route"><i class="ti ti-arrow-right"></i> Apple Valley → Panguitch</div>
+  <div class="map-wrap" id="map-5"><div class="map-placeholder"><i class="ti ti-map" style="font-size:22px;opacity:.25"></i>Carte OpenStreetMap</div></div>
+  <a class="gmaps-btn" href="https://www.google.com/maps/dir/Apple+Valley,UT/Panguitch,UT" target="_blank"><i class="ti ti-brand-google-maps"></i> Ouvrir dans Google Maps</a>
+  <div class="grid2" style="margin-top:8px">
+    <div class="stat-box"><div class="lbl"><i class="ti ti-road"></i> Distance</div><div class="val">~145 km</div></div>
+    <div class="stat-box"><div class="lbl"><i class="ti ti-clock"></i> Durée</div><div class="val">~1h45</div></div>
+    <div class="stat-box"><div class="lbl"><i class="ti ti-route"></i> Route</div><div class="val">UT-9, US-89</div></div>
+    <div class="stat-box"><div class="lbl"><i class="ti ti-droplet"></i> Carburant</div><div class="val">~$12 · <span class="usd-to-eur" data-usd="12"></span></div></div>
+  </div>
+  <div class="road-tip"><i class="ti ti-info-circle"></i>Bryce Canyon à 30 min. Lever de soleil depuis Sunrise Point.</div>
+</div>
+
+<!-- Trajet 6 -->
+<div class="trajet-card">
+  <div class="trajet-route"><i class="ti ti-arrow-right"></i> Panguitch → Kayenta</div>
+  <div class="map-wrap" id="map-6"><div class="map-placeholder"><i class="ti ti-map" style="font-size:22px;opacity:.25"></i>Carte OpenStreetMap</div></div>
+  <a class="gmaps-btn" href="https://www.google.com/maps/dir/Panguitch,UT/Kayenta,AZ" target="_blank"><i class="ti ti-brand-google-maps"></i> Ouvrir dans Google Maps</a>
+  <div class="grid2" style="margin-top:8px">
+    <div class="stat-box"><div class="lbl"><i class="ti ti-road"></i> Distance</div><div class="val">~390 km</div></div>
+    <div class="stat-box"><div class="lbl"><i class="ti ti-clock"></i> Durée</div><div class="val">~4h30</div></div>
+    <div class="stat-box"><div class="lbl"><i class="ti ti-route"></i> Route</div><div class="val">US-89, US-160</div></div>
+    <div class="stat-box"><div class="lbl"><i class="ti ti-droplet"></i> Carburant</div><div class="val">~$31 · <span class="usd-to-eur" data-usd="31"></span></div></div>
+  </div>
+  <div class="road-tip"><i class="ti ti-info-circle"></i>Arrêt Page AZ : Horseshoe Bend + Antelope Canyon. Résa Antelope obligatoire.</div>
+</div>
+
+<!-- Trajet 7 -->
+<div class="trajet-card">
+  <div class="trajet-route"><i class="ti ti-arrow-right"></i> Kayenta → Grand Canyon (Williams)</div>
+  <div class="map-wrap" id="map-7"><div class="map-placeholder"><i class="ti ti-map" style="font-size:22px;opacity:.25"></i>Carte OpenStreetMap</div></div>
+  <a class="gmaps-btn" href="https://www.google.com/maps/dir/Kayenta,AZ/Williams,AZ" target="_blank"><i class="ti ti-brand-google-maps"></i> Ouvrir dans Google Maps</a>
+  <div class="grid2" style="margin-top:8px">
+    <div class="stat-box"><div class="lbl"><i class="ti ti-road"></i> Distance</div><div class="val">~230 km</div></div>
+    <div class="stat-box"><div class="lbl"><i class="ti ti-clock"></i> Durée</div><div class="val">~2h45</div></div>
+    <div class="stat-box"><div class="lbl"><i class="ti ti-route"></i> Route</div><div class="val">US-160, AZ-64</div></div>
+    <div class="stat-box"><div class="lbl"><i class="ti ti-droplet"></i> Carburant</div><div class="val">~$18 · <span class="usd-to-eur" data-usd="18"></span></div></div>
+  </div>
+  <div class="road-tip"><i class="ti ti-info-circle"></i>Détour Monument Valley le matin (45 min), vaut le coup.</div>
+</div>
+
+<!-- Trajet 8 -->
+<div class="trajet-card">
+  <div class="trajet-route"><i class="ti ti-arrow-right"></i> Grand Canyon (Williams) → Las Vegas</div>
+  <div class="map-wrap" id="map-8"><div class="map-placeholder"><i class="ti ti-map" style="font-size:22px;opacity:.25"></i>Carte OpenStreetMap</div></div>
+  <a class="gmaps-btn" href="https://www.google.com/maps/dir/Williams,AZ/Las+Vegas,NV" target="_blank"><i class="ti ti-brand-google-maps"></i> Ouvrir dans Google Maps</a>
+  <div class="grid2" style="margin-top:8px">
+    <div class="stat-box"><div class="lbl"><i class="ti ti-road"></i> Distance</div><div class="val">~360 km</div></div>
+    <div class="stat-box"><div class="lbl"><i class="ti ti-clock"></i> Durée</div><div class="val">~4h</div></div>
+    <div class="stat-box"><div class="lbl"><i class="ti ti-route"></i> Route</div><div class="val">AZ-64, I-40, US-93</div></div>
+    <div class="stat-box"><div class="lbl"><i class="ti ti-droplet"></i> Carburant</div><div class="val">~$29 · <span class="usd-to-eur" data-usd="29"></span></div></div>
+  </div>
+  <div class="road-tip"><i class="ti ti-info-circle"></i>Stop Hoover Dam possible (30 min). Parking Excalibur à vérifier.</div>
+</div>
+
+<!-- Trajet 9 -->
+<div class="trajet-card">
+  <div class="trajet-route"><i class="ti ti-arrow-right"></i> Las Vegas → Los Angeles</div>
+  <div class="map-wrap" id="map-9"><div class="map-placeholder"><i class="ti ti-map" style="font-size:22px;opacity:.25"></i>Carte OpenStreetMap</div></div>
+  <a class="gmaps-btn" href="https://www.google.com/maps/dir/Las+Vegas,NV/Los+Angeles,CA" target="_blank"><i class="ti ti-brand-google-maps"></i> Ouvrir dans Google Maps</a>
+  <div class="grid2" style="margin-top:8px">
+    <div class="stat-box"><div class="lbl"><i class="ti ti-road"></i> Distance</div><div class="val">~440 km</div></div>
+    <div class="stat-box"><div class="lbl"><i class="ti ti-clock"></i> Durée</div><div class="val">~4h (sans trafic)</div></div>
+    <div class="stat-box"><div class="lbl"><i class="ti ti-route"></i> Route</div><div class="val">I-15 S</div></div>
+    <div class="stat-box"><div class="lbl"><i class="ti ti-droplet"></i> Carburant</div><div class="val">~$35 · <span class="usd-to-eur" data-usd="35"></span></div></div>
+  </div>
+  <div class="road-tip"><i class="ti ti-alert-triangle" style="color:#e24b4a"></i>Éviter vendredi soir et dimanche après-midi. Partir tôt le matin.</div>
+</div>
+
+<div class="route-total">
+  <div style="font-size:10px;font-weight:500;color:rgba(255,255,255,.5);margin-bottom:9px;text-transform:uppercase;letter-spacing:.5px">Total route</div>
+  <div class="grid2">
+    <div class="stat-box"><div class="lbl"><i class="ti ti-road"></i> Distance</div><div class="val">~2 695 km</div></div>
+    <div class="stat-box"><div class="lbl"><i class="ti ti-clock"></i> Conduite</div><div class="val">~30h</div></div>
+    <div class="stat-box"><div class="lbl"><i class="ti ti-droplet"></i> Carburant total</div><div class="val">~$215 · <span class="usd-to-eur" data-usd="215"></span></div></div>
+    <div class="stat-box"><div class="lbl"><i class="ti ti-map-pin"></i> Trajets</div><div class="val">9 étapes</div></div>
+  </div>
+</div>
+</div><!-- /trajets -->
+
+<!-- ░░░░░░░░░░ LOISIRS ░░░░░░░░░░ -->
+<div id="loisirs" class="content">
+  <div class="loisir-total-box">
+    <div>
+      <div class="lt-lbl"><i class="ti ti-confetti"></i> Total loisirs</div>
+      <div style="font-size:11px;color:var(--purple);opacity:.7;margin-top:2px">Activités, parcs, spectacles…</div>
+    </div>
+    <div class="lt-val" id="loisirTotal">0 €</div>
+  </div>
+
+  <div class="notice">
+    <i class="ti ti-info-circle"></i>
+    <div>Ajoute ici toutes tes activités payantes (entrées parcs, excursions, spectacles…). Les montants s'ajoutent automatiquement au total du séjour dans l'onglet Budget.</div>
+  </div>
+
+  <div class="section-lbl">Activités suggérées à ajouter</div>
+  <div class="card">
+    <div style="font-size:11px;color:var(--muted);line-height:1.8">
+      <div>🎟 <strong>America the Beautiful Pass</strong> — ~80 $ (~73 €) · Couvre tous les parcs nationaux</div>
+      <div>🚢 <strong>Alcatraz</strong> — ~45 $/pers · Réservation obligatoire sur alcatrazcruises.com</div>
+      <div>🏜 <strong>Antelope Canyon</strong> — ~60-80 $/pers · Visite guidée Navajo obligatoire</div>
+      <div>🌿 <strong>Angel's Landing (permit)</strong> — ~6 $/pers via recreation.gov</div>
+      <div>🎰 <strong>Spectacle Las Vegas</strong> — à partir de 50 $/pers · Cirque du Soleil, Blue Man Group…</div>
+      <div>🚂 <strong>Grand Canyon Railway</strong> — ~70-120 $/pers</div>
+    </div>
+  </div>
+
+  <div class="section-lbl">Mes loisirs enregistrés</div>
+  <div class="card">
+    <div id="loisir-list">
+      <div style="text-align:center;padding:20px 0;color:var(--muted);font-size:12px"><i class="ti ti-ticket" style="display:block;font-size:28px;margin-bottom:6px;opacity:.3"></i>Aucun loisir ajouté pour l'instant</div>
+    </div>
+    <button class="btn-open-form" style="margin-top:8px" onclick="openModal('loisirModal')"><i class="ti ti-plus"></i> Ajouter un loisir</button>
+  </div>
+</div><!-- /loisirs -->
+
+<!-- ░░░░░░░░░░ BUDGET ░░░░░░░░░░ -->
+<div id="budget" class="content">
+  <div class="section-lbl">Total séjour</div>
+  <div class="budget-hero">
+    <div class="hero-box"><div class="bval" id="b-grand-total">—</div><div class="blbl">Total général estimé</div></div>
+    <div class="hero-box" style="background:var(--white);border:1px solid var(--border)"><div class="bval" style="color:var(--navy)" id="b-remaining">—</div><div class="blbl" style="color:var(--muted);opacity:1">Reste à payer</div></div>
+  </div>
+
+  <div class="section-lbl">Hébergements (fixe)</div>
+  <div class="two-stat">
+    <div class="stat-box"><div class="lbl">Déjà payé</div><div class="val" style="color:var(--green)">1 066 €</div></div>
+    <div class="stat-box"><div class="lbl">Reste à régler</div><div class="val" style="color:var(--amber)">967 €</div></div>
+  </div>
+  <div class="card">
+    <div class="bar-row"><div class="bar-lbl">San Francisco</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--navy)"></div></div><div class="bar-val">515 €</div></div>
+    <div class="bar-row"><div class="bar-lbl">Mariposa</div><div class="bar-track"><div class="bar-fill" style="width:59%;background:var(--navy)"></div></div><div class="bar-val">305 €</div></div>
+    <div class="bar-row"><div class="bar-lbl">Los Angeles</div><div class="bar-track"><div class="bar-fill" style="width:48%;background:var(--navy)"></div></div><div class="bar-val">247 €</div></div>
+    <div class="bar-row"><div class="bar-lbl">Apple Valley</div><div class="bar-track"><div class="bar-fill" style="width:45%;background:var(--navy)"></div></div><div class="bar-val">232 €</div></div>
+    <div class="bar-row"><div class="bar-lbl">Panguitch</div><div class="bar-track"><div class="bar-fill" style="width:40%;background:var(--navy)"></div></div><div class="bar-val">207 €</div></div>
+    <div class="bar-row"><div class="bar-lbl">Kayenta</div><div class="bar-track"><div class="bar-fill" style="width:38%;background:var(--navy)"></div></div><div class="bar-val">195 €</div></div>
+    <div class="bar-row"><div class="bar-lbl">Mammoth Lakes</div><div class="bar-track"><div class="bar-fill" style="width:30%;background:var(--navy)"></div></div><div class="bar-val">157 €</div></div>
+    <div class="bar-row"><div class="bar-lbl">Grand Canyon</div><div class="bar-track"><div class="bar-fill" style="width:30%;background:var(--navy)"></div></div><div class="bar-val">157 €</div></div>
+    <div class="bar-row"><div class="bar-lbl">Las Vegas</div><div class="bar-track"><div class="bar-fill" style="width:24%;background:var(--navy)"></div></div><div class="bar-val">123 €</div></div>
+    <div class="bar-row"><div class="bar-lbl">Amargosa</div><div class="bar-track"><div class="bar-fill" style="width:18%;background:var(--navy)"></div></div><div class="bar-val">95 €</div></div>
+  </div>
+
+  <div class="section-lbl">Loisirs ajoutés</div>
+  <div class="card" id="budget-loisirs-section">
+    <div id="budget-loisirs-bars">
+      <div style="text-align:center;padding:12px 0;color:var(--muted);font-size:11px">Aucun loisir enregistré</div>
+    </div>
+    <div class="bar-row" style="margin-top:6px;padding-top:8px;border-top:1px solid var(--border)">
+      <div class="bar-lbl" style="font-weight:500;color:var(--purple)">Total loisirs</div>
+      <div class="bar-track"><div class="bar-fill" id="loisir-bar-fill" style="width:0%;background:var(--purple)"></div></div>
+      <div class="bar-val" style="color:var(--purple)" id="loisir-bar-val">0 €</div>
+    </div>
+  </div>
+
+  <div class="section-lbl">Carburant & Extras</div>
+  <div class="card">
+    <div class="bar-row"><div class="bar-lbl">Carburant (~215 $)</div><div class="bar-track"><div class="bar-fill" id="carbu-bar" style="background:#185fa5"></div></div><div class="bar-val" id="carbu-val">—</div></div>
+    <div class="bar-row"><div class="bar-lbl">Resort fees LV (~$60)</div><div class="bar-track"><div class="bar-fill" id="resort-bar" style="background:#e24b4a"></div></div><div class="bar-val" id="resort-val">—</div></div>
+    <div style="margin-top:8px;font-size:11px;color:var(--muted);padding-top:8px;border-top:1px solid var(--border)"><i class="ti ti-bulb" style="color:var(--navy)"></i> America the Beautiful Pass (~$80) couvre tous les parcs. Repas : prévoir $50-80/jour.</div>
+  </div>
+</div><!-- /budget -->
+
+<!-- ░░░░░░░░░░ CONSEILS ░░░░░░░░░░ -->
+<div id="tips" class="content">
+  <div class="tips-group">
+    <div class="tips-title"><i class="ti ti-car" style="color:#185fa5"></i> Voiture & Route</div>
+    <div class="tip-item"><i class="ti ti-gas-station" style="color:#185fa5"></i><div class="tip-text"><strong>Faire le plein dès la moitié du réservoir.</strong> Zones désertiques = stations rares, parfois 150 km entre deux.</div></div>
+    <div class="tip-item"><i class="ti ti-shield-check" style="color:#185fa5"></i><div class="tip-text"><strong>Assurance voiture :</strong> CDW + SLI. Visa Infinite couvre souvent CDW — vérifier avant de refuser à l'agence.</div></div>
+    <div class="tip-item"><i class="ti ti-temperature" style="color:#e24b4a"></i><div class="tip-text"><strong>Death Valley :</strong> ne jamais laisser eau et médicaments dans la voiture. 4L eau minimum par personne.</div></div>
+    <div class="tip-item"><i class="ti ti-map-pin" style="color:#185fa5"></i><div class="tip-text"><strong>GPS offline :</strong> télécharger Google Maps ou Maps.me. Pas de signal dans Monument Valley et canyons profonds.</div></div>
+  </div>
+  <div class="tips-group">
+    <div class="tips-title"><i class="ti ti-trees" style="color:#3b6d11"></i> Parcs Nationaux</div>
+    <div class="tip-item"><i class="ti ti-ticket" style="color:#3b6d11"></i><div class="tip-text"><strong>America the Beautiful Pass (~$80)</strong> couvre Yosemite, Zion, Bryce Canyon, Grand Canyon.</div></div>
+    <div class="tip-item"><i class="ti ti-clock" style="color:#3b6d11"></i><div class="tip-text"><strong>Yosemite :</strong> timed entry sur recreation.gov. Ouvrent 2 semaines avant, partent en minutes.</div></div>
+    <div class="tip-item"><i class="ti ti-bus" style="color:#3b6d11"></i><div class="tip-text"><strong>Zion Canyon :</strong> voitures interdites. Navette gratuite depuis Springdale. Angel's Landing = permit obligatoire.</div></div>
+    <div class="tip-item"><i class="ti ti-camera" style="color:#3b6d11"></i><div class="tip-text"><strong>Antelope Canyon :</strong> visite guidée ~$60/pers obligatoire. Réserver plusieurs semaines à l'avance.</div></div>
+  </div>
+  <div class="tips-group">
+    <div class="tips-title"><i class="ti ti-credit-card" style="color:#854f0b"></i> Argent & Admin</div>
+    <div class="tip-item"><i class="ti ti-currency-dollar" style="color:#854f0b"></i><div class="tip-text"><strong>Resort fees Las Vegas :</strong> ~$25-30/nuit à payer à l'arrivée. ~$60 total Excalibur non inclus dans Booking.</div></div>
+    <div class="tip-item"><i class="ti ti-receipt" style="color:#854f0b"></i><div class="tip-text"><strong>Pourboires :</strong> 18-20% au resto, $2-3/nuit chambre, $1-2/bagage. Avoir du cash.</div></div>
+    <div class="tip-item"><i class="ti ti-wifi" style="color:#854f0b"></i><div class="tip-text"><strong>Connectivité :</strong> T-Mobile ou AT&T. eSIM Airalo ~$15 pour 2 semaines depuis la France.</div></div>
+  </div>
+  <div class="tips-group">
+    <div class="tips-title"><i class="ti ti-first-aid-kit" style="color:#a32d2d"></i> Sécurité & Santé</div>
+    <div class="tip-item"><i class="ti ti-droplet" style="color:#a32d2d"></i><div class="tip-text"><strong>Hydratation :</strong> 2L+/pers/jour dans les déserts.</div></div>
+    <div class="tip-item"><i class="ti ti-alert-triangle" style="color:#a32d2d"></i><div class="tip-text"><strong>Flash floods :</strong> vérifier météo avant tout slot canyon. Un orage à 50 km peut déclencher une crue en minutes.</div></div>
+  </div>
+</div><!-- /tips -->
+
+<!-- ░░░░░░░░░░ MÉTÉO ░░░░░░░░░░ -->
+<div id="meteo" class="content">
+  <div class="notice"><i class="ti ti-info-circle"></i><div>Météo temps réel : ajoute ta clé API OpenWeatherMap dans le code à <code>WEATHER_API_KEY</code>. Données ci-dessous = moyennes climatologiques septembre.</div></div>
+  <div class="section-lbl">Températures moyennes — septembre</div>
+  <div class="meteo-grid">
+    <div class="meteo-card"><div class="meteo-city">San Francisco</div><div class="meteo-temp" id="w-sf">18°C</div><div class="meteo-desc">Ensoleillé, brume matinale<br>Nuit : ~12°C</div><div class="meteo-live" id="wl-sf" style="display:none"><i class="ti ti-refresh"></i>Temps réel</div></div>
+    <div class="meteo-card"><div class="meteo-city">Mariposa / Yosemite</div><div class="meteo-temp" id="w-ma">24°C</div><div class="meteo-desc">Sec et ensoleillé<br>Nuit : ~8°C</div><div class="meteo-live" id="wl-ma" style="display:none"><i class="ti ti-refresh"></i>Temps réel</div></div>
+    <div class="meteo-card"><div class="meteo-city">Mammoth Lakes</div><div class="meteo-temp" id="w-ml">15°C</div><div class="meteo-desc">Frais (alt. 2400m)<br>Nuit : ~2°C</div><div class="meteo-live" id="wl-ml" style="display:none"><i class="ti ti-refresh"></i>Temps réel</div></div>
+    <div class="meteo-card" style="border-color:#f09595"><div class="meteo-city">Death Valley</div><div class="meteo-temp" id="w-dv" style="color:#e24b4a">38°C</div><div class="meteo-desc">Extrême et sec<br>Nuit : ~25°C</div><div class="meteo-live" id="wl-dv" style="display:none"><i class="ti ti-refresh"></i>Temps réel</div></div>
+    <div class="meteo-card"><div class="meteo-city">Zion / Utah</div><div class="meteo-temp" id="w-zi">27°C</div><div class="meteo-desc">Chaud et sec<br>Nuit : ~13°C</div><div class="meteo-live" id="wl-zi" style="display:none"><i class="ti ti-refresh"></i>Temps réel</div></div>
+    <div class="meteo-card"><div class="meteo-city">Bryce Canyon</div><div class="meteo-temp" id="w-bc">20°C</div><div class="meteo-desc">Alt. 2400m — frais<br>Nuit : ~5°C</div><div class="meteo-live" id="wl-bc" style="display:none"><i class="ti ti-refresh"></i>Temps réel</div></div>
+    <div class="meteo-card"><div class="meteo-city">Grand Canyon</div><div class="meteo-temp" id="w-gc">26°C</div><div class="meteo-desc">Chaud en haut<br>Fond +10°C · Nuit : ~10°C</div><div class="meteo-live" id="wl-gc" style="display:none"><i class="ti ti-refresh"></i>Temps réel</div></div>
+    <div class="meteo-card"><div class="meteo-city">Las Vegas</div><div class="meteo-temp" id="w-lv">33°C</div><div class="meteo-desc">Chaud mais supportable<br>Nuit : ~22°C</div><div class="meteo-live" id="wl-lv" style="display:none"><i class="ti ti-refresh"></i>Temps réel</div></div>
+    <div class="meteo-card"><div class="meteo-city">Los Angeles</div><div class="meteo-temp" id="w-la">27°C</div><div class="meteo-desc">Parfait, ensoleillé<br>Nuit : ~18°C</div><div class="meteo-live" id="wl-la" style="display:none"><i class="ti ti-refresh"></i>Temps réel</div></div>
+  </div>
+  <div class="section-lbl">Alertes</div>
+  <div class="tip-item" style="background:var(--red-bg);border-color:#f09595;margin-bottom:7px"><i class="ti ti-alert-triangle" style="color:#a32d2d;font-size:17px;flex-shrink:0"></i><div class="tip-text"><strong style="color:#a32d2d">Tioga Pass :</strong> peut fermer début octobre. Vérifier nps.gov/yose la veille.</div></div>
+  <div class="tip-item" style="background:var(--amber-bg);border-color:#fac775;margin-bottom:16px"><i class="ti ti-alert-triangle" style="color:#854f0b;font-size:17px;flex-shrink:0"></i><div class="tip-text"><strong style="color:#854f0b">Flash floods :</strong> vérifier météo avant tout slot canyon. Un orage à 50 km suffit.</div></div>
+</div><!-- /meteo -->
+
+<script>
+// ═══════════════════════════════════════════
+// TAUX USD/EUR
+// ═══════════════════════════════════════════
+let USD_RATE = 0.92; // 1 USD = X EUR
+
+function fmtEur(eur){ return eur.toFixed(2).replace('.',',') + ' €'; }
+function usdToEur(usd){ return fmtEur(usd * USD_RATE); }
+function eurToUsd(eur){ return '$' + (eur / USD_RATE).toFixed(0); }
+
+function renderRates(){
+  // Badges EUR→USD sur les prix hôtels (data-eur)
+  document.querySelectorAll('.price-conv[data-eur]').forEach(el=>{
+    const eur = parseFloat(el.dataset.eur);
+    el.textContent = '≈ ' + eurToUsd(eur);
+  });
+  // Spans USD→EUR dans trajets/budget
+  document.querySelectorAll('.usd-to-eur[data-usd]').forEach(el=>{
+    const usd = parseFloat(el.dataset.usd);
+    el.textContent = '≈ ' + fmtEur(usd * USD_RATE);
+  });
+  // Budget carburant bar
+  const carbuEur = (215 * USD_RATE);
+  const el1 = document.getElementById('carbu-val');
+  const el2 = document.getElementById('carbu-bar');
+  if(el1) el1.textContent = '~' + fmtEur(carbuEur);
+  if(el2) el2.style.width = '42%';
+  const resortEur = (60 * USD_RATE);
+  const el3 = document.getElementById('resort-val');
+  const el4 = document.getElementById('resort-bar');
+  if(el3) el3.textContent = '~' + fmtEur(resortEur);
+  if(el4) el4.style.width = '12%';
+  updateGrandTotal();
+}
+
+function openModal(id){
+  if(id==='rateModal'){
+    document.getElementById('rateInput').value = USD_RATE.toFixed(3);
+  }
+  document.getElementById(id).classList.add('open');
+  // Focus sur le premier input
+  setTimeout(()=>{
+    const inp = document.querySelector('#'+id+' input');
+    if(inp) inp.focus();
+  },100);
+}
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+
+// Fermer modal en cliquant hors de la box
+document.querySelectorAll('.modal-overlay').forEach(overlay=>{
+  overlay.addEventListener('click', function(e){
+    if(e.target === this) this.classList.remove('open');
+  });
+});
+
+function confirmRate(){
+  const val = parseFloat(document.getElementById('rateInput').value);
+  if(isNaN(val) || val < 0.3 || val > 3){
+    alert('Valeur invalide. Exemple : 0.920');
+    return;
+  }
+  USD_RATE = val;
+  document.getElementById('rateDisplay').textContent = val.toFixed(3).replace('.',',') + ' €';
+  closeModal('rateModal');
+  renderRates();
+  saveState();
+}
+
+// ═══════════════════════════════════════════
+// ONGLETS
+// ═══════════════════════════════════════════
+function switchTab(id, el){
+  document.querySelectorAll('.content').forEach(c=>c.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='budget') renderBudgetLoisirs();
+  if(id==='trajets') setTimeout(injectMaps, 80);
+}
+
+// ═══════════════════════════════════════════
+// HÔTELS — cocher étape
+// ═══════════════════════════════════════════
+function toggleDone(num, cb){
+  const card = document.getElementById('card-'+num);
+  card.classList.toggle('done-card', cb.checked);
+  updateDoneCount();
+  saveState();
+}
+function updateDoneCount(){
+  const n = document.querySelectorAll('.card input[type=checkbox]:checked').length;
+  document.getElementById('doneCount').textContent = n+'/10';
+}
+
+// ═══════════════════════════════════════════
+// POI — lieux & restaurants
+// ═══════════════════════════════════════════
+function togglePoi(cb){
+  const nameEl = cb.closest('.poi-item').querySelector('.poi-name');
+  nameEl.classList.toggle('done-poi', cb.checked);
+  saveState();
+}
+function toggleForm(id){
+  const f = document.getElementById(id);
+  f.style.display = f.style.display==='none'||f.style.display==='' ? 'block' : 'none';
+}
+const TYPE_LABELS={sight:'À voir',resto:'Restaurant',activity:'Activité'};
+function addPoi(stopNum){
+  const name = document.getElementById('fname-'+stopNum).value.trim();
+  const type = document.getElementById('ftype-'+stopNum).value;
+  const price= document.getElementById('fprice-'+stopNum).value.trim();
+  if(!name) return;
+  const container = document.getElementById('poi-items-'+stopNum);
+  const div = document.createElement('div');
+  div.className='poi-item';
+  div.innerHTML=`<input type="checkbox" class="poi-check" onchange="togglePoi(this)">
+    <div class="poi-info">
+      <div class="poi-name">${name}</div>
+      <span class="poi-badge ${type}">${TYPE_LABELS[type]}</span>
+      ${price?'<div class="poi-price-tag">'+price+'</div>':''}
+    </div>
+    <button class="poi-del" onclick="this.closest('.poi-item').remove();saveState()"><i class="ti ti-x"></i></button>`;
+  container.appendChild(div);
+  document.getElementById('fname-'+stopNum).value='';
+  document.getElementById('fprice-'+stopNum).value='';
+  toggleForm('form-'+stopNum);
+  saveState();
+}
+
+// ═══════════════════════════════════════════
+// LOISIRS
+// ═══════════════════════════════════════════
+let loisirs = []; // [{name, city, priceEur, note, done}]
+
+function saveLoisir(){
+  const name = document.getElementById('l-name').value.trim();
+  const city = document.getElementById('l-city').value;
+  const priceStr = document.getElementById('l-price-eur').value;
+  const note = document.getElementById('l-note').value.trim();
+  if(!name){ alert('Donne un nom à l\'activité'); return; }
+  const priceEur = parseFloat(priceStr)||0;
+  loisirs.push({name, city, priceEur, note, done:false});
+  document.getElementById('l-name').value='';
+  document.getElementById('l-city').value='';
+  document.getElementById('l-price-eur').value='';
+  document.getElementById('l-note').value='';
+  closeModal('loisirModal');
+  renderLoisirs();
+  saveState();
+}
+
+function renderLoisirs(){
+  const list = document.getElementById('loisir-list');
+  if(!loisirs.length){
+    list.innerHTML='<div style="text-align:center;padding:20px 0;color:var(--muted);font-size:12px"><i class="ti ti-ticket" style="display:block;font-size:28px;margin-bottom:6px;opacity:.3"></i>Aucun loisir ajouté</div>';
+  } else {
+    list.innerHTML = loisirs.map((l,i)=>`
+      <div class="loisir-item">
+        <input type="checkbox" class="loisir-check" ${l.done?'checked':''} onchange="toggleLoisir(${i},this)">
+        <div class="loisir-info">
+          <div class="loisir-name ${l.done?'done-loisir':''}">${l.name}</div>
+          ${l.city?'<div class="loisir-meta"><i class="ti ti-map-pin" style="font-size:11px"></i> '+l.city+'</div>':''}
+          ${l.note?'<div class="loisir-meta">'+l.note+'</div>':''}
+          ${l.priceEur>0?'<span class="loisir-price-pill">'+fmtEur(l.priceEur)+'</span>':''}
+        </div>
+        <button class="loisir-del" onclick="deleteLoisir(${i})"><i class="ti ti-x"></i></button>
+      </div>`).join('');
+  }
+  const total = loisirs.reduce((s,l)=>s+l.priceEur,0);
+  document.getElementById('loisirTotal').textContent = fmtEur(total);
+  renderBudgetLoisirs();
+  updateGrandTotal();
+}
+
+function toggleLoisir(i,cb){
+  loisirs[i].done = cb.checked;
+  renderLoisirs();
+  saveState();
+}
+function deleteLoisir(i){
+  loisirs.splice(i,1);
+  renderLoisirs();
+  saveState();
+}
+
+function renderBudgetLoisirs(){
+  const bars = document.getElementById('budget-loisirs-bars');
+  const total = loisirs.reduce((s,l)=>s+l.priceEur,0);
+  if(!loisirs.length){
+    bars.innerHTML='<div style="text-align:center;padding:10px 0;color:var(--muted);font-size:11px">Aucun loisir enregistré</div>';
+  } else {
+    const max = Math.max(...loisirs.map(l=>l.priceEur),1);
+    bars.innerHTML = loisirs.map(l=>`
+      <div class="bar-row">
+        <div class="bar-lbl">${l.name}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${Math.round((l.priceEur/total)*100)||5}%;background:var(--purple)"></div></div>
+        <div class="bar-val" style="color:var(--purple)">${l.priceEur>0?fmtEur(l.priceEur):'gratuit'}</div>
+      </div>`).join('');
+  }
+  const fillEl = document.getElementById('loisir-bar-fill');
+  const valEl  = document.getElementById('loisir-bar-val');
+  if(fillEl) fillEl.style.width = total>0?Math.min(Math.round((total/600)*100),100)+'%':'0%';
+  if(valEl)  valEl.textContent = fmtEur(total);
+}
+
+// ═══════════════════════════════════════════
+// GRAND TOTAL BUDGET
+// ═══════════════════════════════════════════
+const HEBERGEMENTS_TOTAL = 2033.15;
+const CARBURANT_USD = 215;
+const RESORT_USD = 60;
+
+function updateGrandTotal(){
+  const loisirTotal = loisirs.reduce((s,l)=>s+l.priceEur,0);
+  const carbuEur = CARBURANT_USD * USD_RATE;
+  const resortEur = RESORT_USD * USD_RATE;
+  const grand = HEBERGEMENTS_TOTAL + loisirTotal + carbuEur + resortEur;
+  const remaining = HEBERGEMENTS_TOTAL - 1066 + loisirTotal + carbuEur + resortEur;
+
+  const gtEl = document.getElementById('grandTotalDisplay');
+  const b1 = document.getElementById('b-grand-total');
+  const b2 = document.getElementById('b-remaining');
+
+  const grandStr = Math.round(grand).toLocaleString('fr-FR') + ' €';
+  const remStr   = Math.round(remaining).toLocaleString('fr-FR') + ' €';
+  if(gtEl) gtEl.textContent = grandStr;
+  if(b1)   b1.textContent = grandStr;
+  if(b2)   b2.textContent = remStr;
+}
+
+// ═══════════════════════════════════════════
+// MÉTÉO TEMPS RÉEL
+// ═══════════════════════════════════════════
+const WEATHER_API_KEY = ''; // ← Colle ta clé OpenWeatherMap ici
+
+const W_CITIES = [
+  {city:'San Francisco,US', el:'w-sf', lv:'wl-sf'},
+  {city:'Mariposa,US',      el:'w-ma', lv:'wl-ma'},
+  {city:'Mammoth Lakes,US', el:'w-ml', lv:'wl-ml'},
+  {city:'Death Valley,US',  el:'w-dv', lv:'wl-dv'},
+  {city:'Springdale,US',    el:'w-zi', lv:'wl-zi'},
+  {city:'Panguitch,US',     el:'w-bc', lv:'wl-bc'},
+  {city:'Williams,US',      el:'w-gc', lv:'wl-gc'},
+  {city:'Las Vegas,US',     el:'w-lv', lv:'wl-lv'},
+  {city:'Los Angeles,US',   el:'w-la', lv:'wl-la'},
+];
+async function fetchWeather(){
+  if(!WEATHER_API_KEY) return;
+  document.querySelector('.notice') && (document.querySelector('.notice').style.display='none');
+  for(const w of W_CITIES){
+    try{
+      const r = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${w.city}&units=metric&appid=${WEATHER_API_KEY}`);
+      const d = await r.json();
+      if(d.main){
+        document.getElementById(w.el).textContent = Math.round(d.main.temp)+'°C';
+        const lv = document.getElementById(w.lv);
+        if(lv) lv.style.display='flex';
+      }
+    }catch(e){}
+  }
+}
+
+// ═══════════════════════════════════════════
+// SAUVEGARDE LOCALE
+// ═══════════════════════════════════════════
+function saveState(){
+  try{
+    const state = {
+      rate: USD_RATE,
+      done: Array.from(document.querySelectorAll('.card input[type=checkbox]')).map(c=>c.checked),
+      loisirs: loisirs
+    };
+    localStorage.setItem('rt_state_v2', JSON.stringify(state));
+  }catch(e){}
+}
+function loadState(){
+  try{
+    const raw = localStorage.getItem('rt_state_v2');
+    if(!raw) return;
+    const s = JSON.parse(raw);
+    if(s.rate){ USD_RATE = s.rate; document.getElementById('rateDisplay').textContent = USD_RATE.toFixed(3).replace('.',',')+' €'; }
+    if(s.done){
+      const cbs = document.querySelectorAll('.card input[type=checkbox]');
+      s.done.forEach((v,i)=>{ if(cbs[i]&&v){ cbs[i].checked=true; cbs[i].closest('.card')?.classList.add('done-card'); } });
+    }
+    if(s.loisirs) loisirs = s.loisirs;
+  }catch(e){}
+  updateDoneCount();
+  renderLoisirs();
+  renderRates();
+}
+
+// ═══════════════════════════════════════════
+// CARTES — Canvas dessiné avec tuiles OSM
+// Fonctionne sur iOS Safari sans iframe
+// ═══════════════════════════════════════════
+const STOPS = [
+  {name:'San Francisco', lat:37.7749, lng:-122.4194},
+  {name:'Mariposa',      lat:37.4849, lng:-119.9660},
+  {name:'Mammoth Lakes', lat:37.6485, lng:-118.9721},
+  {name:'Amargosa Valley',lat:36.6427,lng:-116.4291},
+  {name:'Apple Valley',  lat:37.2010, lng:-113.0263},
+  {name:'Panguitch',     lat:37.8227, lng:-112.4349},
+  {name:'Kayenta',       lat:36.7172, lng:-110.2546},
+  {name:'Williams',      lat:35.2495, lng:-112.1912},
+  {name:'Las Vegas',     lat:36.1699, lng:-115.1398},
+  {name:'Los Angeles',   lat:34.0522, lng:-118.2437},
+];
+
+// Conversion lat/lng → pixels tuile OSM
+function lngToTileX(lng, zoom){ return Math.floor((lng+180)/360 * Math.pow(2,zoom)); }
+function latToTileY(lat, zoom){ const r=lat*Math.PI/180; return Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*Math.pow(2,zoom)); }
+function lngToPixel(lng, zoom, tileX){ return ((lng+180)/360*Math.pow(2,zoom) - tileX)*256; }
+function latToPixel(lat, zoom, tileY){ const r=lat*Math.PI/180; return ((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*Math.pow(2,zoom) - tileY)*256; }
+
+function getZoom(a, b){
+  const span = Math.max(Math.abs(a.lat-b.lat), Math.abs(a.lng-b.lng));
+  if(span < 1.5) return 8;
+  if(span < 3) return 7;
+  if(span < 6) return 6;
+  return 5;
+}
+
+function drawRouteMap(canvasId, A, B, isFullRoute){
+  const canvas = document.getElementById(canvasId);
+  if(!canvas) return;
+  const W = canvas.width, H = canvas.height;
+  const ctx = canvas.getContext('2d');
+
+  const zoom = isFullRoute ? 5 : getZoom(A, B);
+  const centerLat = isFullRoute ? 36.5 : (A.lat+B.lat)/2;
+  const centerLng = isFullRoute ? -114 : (A.lng+B.lng)/2;
+
+  // Tuile de référence (coin haut-gauche)
+  const tileSize = 256;
+  const tilesX = Math.ceil(W/tileSize)+2;
+  const tilesY = Math.ceil(H/tileSize)+2;
+  const centerTileX = lngToTileX(centerLng, zoom);
+  const centerTileY = latToTileY(centerLat, zoom);
+  const startTileX = centerTileX - Math.floor(tilesX/2);
+  const startTileY = centerTileY - Math.floor(tilesY/2);
+
+  // Offset pixel du coin haut-gauche
+  const offX = lngToPixel(centerLng, zoom, startTileX) - W/2;
+  const offY = latToPixel(centerLat, zoom, startTileY) - H/2;
+
+  // Fond gris pendant chargement
+  ctx.fillStyle = '#e8f0f8';
+  ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = '#aaa';
+  ctx.font = '12px DM Sans,sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Chargement de la carte…', W/2, H/2);
+
+  // Charger et dessiner les tuiles
+  let loaded = 0;
+  const total = tilesX * tilesY;
+  const subdomains = ['a','b','c'];
+
+  for(let tx=0; tx<tilesX; tx++){
+    for(let ty=0; ty<tilesY; ty++){
+      const tX = startTileX+tx, tY = startTileY+ty;
+      const sub = subdomains[(tX+tY)%3];
+      const url = `https://${sub}.tile.openstreetmap.org/${zoom}/${tX}/${tY}.png`;
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = function(){
+        ctx.drawImage(img, tx*tileSize - offX, ty*tileSize - offY, tileSize, tileSize);
+        loaded++;
+        if(loaded === total) drawOverlay(ctx, W, H, A, B, zoom, startTileX, startTileY, offX, offY, isFullRoute);
+      };
+      img.onerror = function(){
+        loaded++;
+        if(loaded === total) drawOverlay(ctx, W, H, A, B, zoom, startTileX, startTileY, offX, offY, isFullRoute);
+      };
+      img.src = url;
+    }
+  }
+}
+
+function drawOverlay(ctx, W, H, A, B, zoom, startTileX, startTileY, offX, offY, isFullRoute){
+  const points = isFullRoute ? STOPS : [A, B];
+
+  // Coordonnées pixel pour chaque point
+  const px = points.map(p => ({
+    x: lngToPixel(p.lng, zoom, startTileX) - offX,
+    y: latToPixel(p.lat, zoom, startTileY) - offY,
+    name: p.name
+  }));
+
+  // Dessiner la ligne de trajet
+  ctx.beginPath();
+  ctx.strokeStyle = '#1a3a5c';
+  ctx.lineWidth = 3;
+  ctx.setLineDash([8,4]);
+  ctx.moveTo(px[0].x, px[0].y);
+  for(let i=1; i<px.length; i++) ctx.lineTo(px[i].x, px[i].y);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Dessiner les marqueurs
+  px.forEach((p, i) => {
+    const isFirst = i===0, isLast = i===px.length-1;
+    const r = isFullRoute ? 10 : 14;
+    const color = (isFirst||isLast) ? '#1a3a5c' : '#4db8ff';
+    const label = isFullRoute ? String(i+1) : (isFirst ? 'A' : 'B');
+
+    // Ombre
+    ctx.beginPath();
+    ctx.arc(p.x+1, p.y+1, r+1, 0, Math.PI*2);
+    ctx.fillStyle = 'rgba(0,0,0,0.2)';
+    ctx.fill();
+
+    // Cercle
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, r, 0, Math.PI*2);
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.strokeStyle = 'white';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Label
+    ctx.fillStyle = 'white';
+    ctx.font = `bold ${isFullRoute?9:11}px DM Sans,sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(label, p.x, p.y);
+
+    // Nom ville (sauf itinéraire complet)
+    if(!isFullRoute){
+      const nameY = isFirst ? p.y+r+14 : p.y-r-6;
+      ctx.fillStyle = '#1a3a5c';
+      ctx.font = 'bold 11px DM Sans,sans-serif';
+      ctx.textBaseline = isFirst ? 'top' : 'bottom';
+
+      // Fond blanc derrière le texte
+      const tw = ctx.measureText(p.name).width;
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      ctx.fillRect(p.x - tw/2 - 3, nameY - (isFirst?0:14), tw+6, 14);
+      ctx.fillStyle = '#1a3a5c';
+      ctx.fillText(p.name, p.x, nameY);
+    }
+  });
+
+  // Crédit OSM
+  ctx.fillStyle = 'rgba(255,255,255,0.75)';
+  ctx.fillRect(W-130, H-16, 130, 16);
+  ctx.fillStyle = '#555';
+  ctx.font = '9px sans-serif';
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'bottom';
+  ctx.fillText('© OpenStreetMap contributors', W-3, H-2);
+}
+
+let mapsInjected = false;
+
+function injectMaps(){
+  if(mapsInjected) return;
+  mapsInjected = true;
+
+  const ROUTES = [
+    {id:'map-full', from:null, to:null, full:true,  h:220},
+    {id:'map-1',    from:0,   to:1,    full:false,  h:180},
+    {id:'map-2',    from:1,   to:2,    full:false,  h:180},
+    {id:'map-3',    from:2,   to:3,    full:false,  h:180},
+    {id:'map-4',    from:3,   to:4,    full:false,  h:180},
+    {id:'map-5',    from:4,   to:5,    full:false,  h:180},
+    {id:'map-6',    from:5,   to:6,    full:false,  h:180},
+    {id:'map-7',    from:6,   to:7,    full:false,  h:180},
+    {id:'map-8',    from:7,   to:8,    full:false,  h:180},
+    {id:'map-9',    from:8,   to:9,    full:false,  h:180},
+  ];
+
+  ROUTES.forEach(r => {
+    const wrap = document.getElementById(r.id);
+    if(!wrap) return;
+    const W = wrap.offsetWidth || 340;
+    wrap.innerHTML = `<canvas id="${r.id}-canvas" width="${W}" height="${r.h}" style="display:block;width:100%;height:${r.h}px;border-radius:8px"></canvas>`;
+    const A = r.full ? STOPS[0] : STOPS[r.from];
+    const B = r.full ? STOPS[STOPS.length-1] : STOPS[r.to];
+    drawRouteMap(`${r.id}-canvas`, A, B, r.full);
+  });
+}
+</script>
+</body>
+</html>
